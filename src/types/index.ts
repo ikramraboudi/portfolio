@@ -1,6 +1,6 @@
 import { Localized } from '../i18n/types';
 
-export type ProjectCategory = 'Mobile' | 'Web' | 'Desktop' | 'Web & Mobile';
+export type ProjectCategory = 'Mobile' | 'Web' | 'Desktop' | 'Web & Mobile' | 'Web · IA' | 'Data & BI';
 
 export interface ProjectRepo {
   label: string;
@@ -8,11 +8,18 @@ export interface ProjectRepo {
   role?: Localized<string>;
 }
 
+export interface ProjectLink {
+  label: Localized<string>;
+  url: string;
+  kind: 'github' | 'pdf';
+  role?: Localized<string>;
+}
+
 export interface Project {
   id: string;
   title: string;
   subtitle?: Localized<string>;
-  category: ProjectCategory;
+  category: ProjectCategory | Localized<string>;
   contextTag: Localized<string>;
   image: string;
   description: Localized<string>;
@@ -20,7 +27,8 @@ export interface Project {
     name: string;
     logoSlug: string;
   }[];
-  githubUrl: string;
+  links: ProjectLink[];
+  githubUrl?: string;
   additionalRepos?: ProjectRepo[];
 }
 

@@ -1,10 +1,11 @@
 import React from 'react';
 import { Sparkles } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { profile } from '../../data/profile';
 import { getAssetUrl } from '../../utils/paths';
 
 export const ProjectsIntro: React.FC = () => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   return (
     <div className="mb-12 md:mb-16 p-6 sm:p-8 md:p-10 rounded-[2.5rem] bg-navy text-navy-text border border-white/10 shadow-soft-lg overflow-hidden transition-colors">
@@ -23,35 +24,49 @@ export const ProjectsIntro: React.FC = () => {
               {t.projects.introTitle}
             </h3>
             <span className="text-xs font-mono text-navy-muted">
-              {t.projects.introCount}
+              ({profile.stats.projectsCount} {lang === 'fr' ? 'projets affichés' : 'projects shown'})
             </span>
           </div>
 
           {/* Carte arrondie avec fond marine card */}
           <div className="mt-5 p-4 sm:p-5 rounded-2xl bg-navy-card/80 border border-white/10 shadow-2xs w-full">
             <p className="text-sm sm:text-base text-navy-text leading-relaxed">
-              {t.projects.introDescBefore}
-              <strong className="text-white font-semibold">Flutter</strong>
-              {t.projects.introDescMid1}
-              <strong className="text-white font-semibold">Symfony</strong>
-              {t.projects.introDescMid2}
-              <strong className="text-white font-semibold">Django REST</strong>
-              {t.projects.introDescMid3}
-              <strong className="text-white font-semibold">Next.js</strong>
-              {t.projects.introDescMid4}
-              <strong className="text-white font-semibold">JavaFX</strong>
-              {t.projects.introDescAfter}
+              {lang === 'fr' ? (
+                <>
+                  De l'interface à l'API : découvrez mes réalisations complètes en développement mobile (
+                  <strong className="text-white font-semibold">Flutter</strong> &{' '}
+                  <strong className="text-white font-semibold">Android Kotlin / Jetpack Compose</strong>), web (
+                  <strong className="text-white font-semibold">Symfony</strong>,{' '}
+                  <strong className="text-white font-semibold">Django REST</strong>,{' '}
+                  <strong className="text-white font-semibold">React</strong> /{' '}
+                  <strong className="text-white font-semibold">Next.js</strong>), application de bureau (
+                  <strong className="text-white font-semibold">JavaFX</strong>) et décisionnel (
+                  <strong className="text-white font-semibold">Power BI</strong>).
+                </>
+              ) : (
+                <>
+                  From interface to API: explore my end-to-end projects in mobile development (
+                  <strong className="text-white font-semibold">Flutter</strong> &{' '}
+                  <strong className="text-white font-semibold">Android Kotlin / Jetpack Compose</strong>), web (
+                  <strong className="text-white font-semibold">Symfony</strong>,{' '}
+                  <strong className="text-white font-semibold">Django REST</strong>,{' '}
+                  <strong className="text-white font-semibold">React</strong> /{' '}
+                  <strong className="text-white font-semibold">Next.js</strong>), desktop application (
+                  <strong className="text-white font-semibold">JavaFX</strong>) and business intelligence (
+                  <strong className="text-white font-semibold">Power BI</strong>).
+                </>
+              )}
             </p>
             <p className="section-subtitle-navy text-xs sm:text-sm font-medium mt-3">
               {t.projects.introNote}
             </p>
           </div>
 
-          {/* 3 tuiles de chiffres sous la carte */}
+          {/* 3 tuiles de chiffres sous la carte (issues des données dynamiques) */}
           <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-4 w-full">
             <div className="p-3 sm:p-4 rounded-xl bg-navy-card/60 border border-white/10 text-center">
               <span className="font-serif font-bold text-xl sm:text-2xl text-navy-text block">
-                6
+                {profile.stats.projectsCount}
               </span>
               <span className="text-[10px] sm:text-xs font-mono text-navy-muted block mt-0.5">
                 {t.projects.introStatProjects}
@@ -60,7 +75,7 @@ export const ProjectsIntro: React.FC = () => {
 
             <div className="p-3 sm:p-4 rounded-xl bg-navy-card/60 border border-white/10 text-center">
               <span className="font-serif font-bold text-xl sm:text-2xl text-navy-text block">
-                4
+                {profile.stats.mobileAppsCount}
               </span>
               <span className="text-[10px] sm:text-xs font-mono text-navy-muted block mt-0.5">
                 {t.projects.introStatMobile}
@@ -105,7 +120,7 @@ export const ProjectsIntro: React.FC = () => {
               </div>
             </div>
 
-            {/* Carte Flottante 1 : Klitchi / 3 apps Flutter (en haut à gauche, au-dessus de la tête) */}
+            {/* Carte Flottante 1 : Klitchi / 3 apps Flutter */}
             <div className="absolute -top-3 -left-2 sm:-left-5 z-20 flex flex-col px-3 py-1.5 rounded-2xl bg-surface-light/95 dark:bg-surface-dark/95 border border-line-light dark:border-line-dark backdrop-blur-md shadow-soft animate-soft-float">
               <span className="text-xs font-bold text-content-mainLight dark:text-content-mainDark">
                 {t.projects.floatingKlitchi}
@@ -115,7 +130,7 @@ export const ProjectsIntro: React.FC = () => {
               </span>
             </div>
 
-            {/* Carte Flottante 2 : API Go + PostgreSQL / Temps réel WebSockets (abaissée en bas à droite, niveau épaule/torse, dégageant entièrement le visage et les lunettes) */}
+            {/* Carte Flottante 2 : API Go + PostgreSQL */}
             <div className="absolute bottom-2 -right-2 sm:-right-5 z-20 flex flex-col px-3 py-1.5 rounded-2xl bg-surface-light/95 dark:bg-surface-dark/95 border border-line-light dark:border-line-dark backdrop-blur-md shadow-soft animate-soft-float-delayed">
               <span className="text-xs font-bold text-content-mainLight dark:text-content-mainDark">
                 {t.projects.floatingGo}
@@ -125,10 +140,10 @@ export const ProjectsIntro: React.FC = () => {
               </span>
             </div>
 
-            {/* Carte Flottante 3 : 6 projets / Web · Mobile · Desktop (tout en bas à gauche) */}
+            {/* Carte Flottante 3 : 9 projets / Web · Mobile · Desktop · BI */}
             <div className="absolute -bottom-3 -left-1 sm:-left-3 z-20 flex flex-col px-3.5 py-1.5 rounded-2xl bg-surface-light/95 dark:bg-surface-dark/95 border border-line-light dark:border-line-dark backdrop-blur-md shadow-soft animate-soft-float-slow">
               <span className="text-xs font-bold text-content-mainLight dark:text-content-mainDark">
-                {t.projects.floatingProjects}
+                {profile.stats.projectsCount} {lang === 'fr' ? 'projets' : 'projects'}
               </span>
               <span className="text-[10px] font-mono text-denim-600 dark:text-denim-300">
                 {t.projects.floatingProjectsSub}

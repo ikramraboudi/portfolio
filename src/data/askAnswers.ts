@@ -38,8 +38,8 @@ export const askOptions: AskOption[] = [
       en: 'What are your preferred technologies?',
     },
     answer: {
-      fr: 'Flutter, Symfony et Go en priorité ; aussi PHP, Java, Python et JavaScript. Bases de données : PostgreSQL, MySQL, MongoDB, SQLite.',
-      en: 'Flutter, Symfony and Go as core stack; along with PHP, Java, Python and JavaScript. Databases: PostgreSQL, MySQL, MongoDB, SQLite.',
+      fr: 'Flutter, Android (Kotlin / Compose), Symfony, Go, React, Django et Power BI en priorité. Bases de données : PostgreSQL, PostGIS, MySQL, MongoDB, SQLite, Redis.',
+      en: 'Flutter, Android (Kotlin / Compose), Symfony, Go, React, Django and Power BI as core stack. Databases: PostgreSQL, PostGIS, MySQL, MongoDB, SQLite, Redis.',
     },
   },
   {
@@ -53,8 +53,8 @@ export const askOptions: AskOption[] = [
       en: 'What projects have you built?',
     },
     answer: {
-      fr: '6 projets : Klitchi, Covo, StageLink, plateforme coranique, Système RH et QuizMaster.',
-      en: '6 projects: Klitchi, Covo, StageLink, Quranic platform, Smart HR System and QuizMaster.',
+      fr: '9 projets : Klitchi, NutriScan, SmartCity Insight AI, Covo, StageLink, plateforme coranique, HotelInsight Tunisie BI, Système RH et QuizMaster.',
+      en: '9 projects: Klitchi, NutriScan, SmartCity Insight AI, Covo, StageLink, Quranic platform, HotelInsight Tunisie BI, Smart HR System and QuizMaster.',
     },
     actionButton: {
       label: {

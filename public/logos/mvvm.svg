@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect x="2" y="2" width="28" height="28" rx="6" fill="#2A3B63"/>
+  <text x="16" y="19" font-family="system-ui, sans-serif" font-size="8" font-weight="900" fill="#FAF7F2" text-anchor="middle" letter-spacing="0.5">MVVM</text>
+  <path d="M8 23 L24 23" stroke="#8FB0D6" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,4 +1,5 @@
 import { ProfileData } from '../types';
+import { projects } from './projects';
 
 export const profile: ProfileData = {
   name: 'Ikram Raboudi',
@@ -126,9 +127,9 @@ export const profile: ProfileData = {
     },
   ],
   stats: {
-    projectsCount: 6,
-    mobileAppsCount: 4,
-    technologiesCount: '20+',
+    projectsCount: projects.length,
+    mobileAppsCount: 5,
+    technologiesCount: '25+',
     internshipsCount: 2,
   },
 };

@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Github, ExternalLink } from 'lucide-react';
 import { projects } from '../../data/projects';
 import { profile } from '../../data/profile';
-import { Project } from '../../types';
+import { Project, ProjectCategory } from '../../types';
+import { Localized } from '../../i18n/types';
 import { getAssetUrl } from '../../utils/paths';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { SectionHeading } from '../common/SectionHeading';
@@ -10,19 +11,29 @@ import { ProjectsIntro } from './ProjectsIntro';
 import { ProjectCard } from './ProjectCard';
 import { Lightbox } from '../common/Lightbox';
 
-export const Projects: React.FC = () => {
-  const { t } = useLanguage();
-  const [selectedProjectForLightbox, setSelectedProjectForLightbox] = useState<Project | null>(null);
-  const [filter, setFilter] = useState<string>('all');
+const matchesCategory = (category: ProjectCategory | Localized<string>, filterKey: string): boolean => {
+  if (filterKey === 'all') return true;
+  const str = typeof category === 'string' ? category : `${category.fr} ${category.en}`;
+  if (filterKey === 'Mobile') return str.includes('Mobile');
+  if (filterKey === 'Web') return str.includes('Web');
+  if (filterKey === 'Desktop') return str.includes('Desktop');
+  if (filterKey === 'Data & BI') return str.includes('Data & BI') || str.includes('BI');
+  return false;
+};
 
-  const filteredProjects =
-    filter === 'all' ? projects : projects.filter(p => p.category.includes(filter as any));
+export const Projects: React.FC = () => {
+  const { lang, t } = useLanguage();
+  const [selectedProjectForLightbox, setSelectedProjectForLightbox] = useState<Project | null>(null);
+  const [activeFilter, setActiveFilter] = useState<string>('all');
+
+  const filteredProjects = projects.filter(p => matchesCategory(p.category, activeFilter));
 
   const filterOptions = [
-    { id: 'all', label: t.projects.filterAll },
-    { id: 'Mobile', label: t.projects.filterMobile },
-    { id: 'Web', label: t.projects.filterWeb },
-    { id: 'Desktop', label: t.projects.filterDesktop },
+    { id: 'all', label: { fr: 'Tous', en: 'All' } },
+    { id: 'Mobile', label: { fr: 'Mobile', en: 'Mobile' } },
+    { id: 'Web', label: { fr: 'Web', en: 'Web' } },
+    { id: 'Desktop', label: { fr: 'Desktop', en: 'Desktop' } },
+    { id: 'Data & BI', label: { fr: 'Data & BI', en: 'Data & BI' } },
   ];
 
   return (
@@ -36,26 +47,44 @@ export const Projects: React.FC = () => {
       {/* Bandeau d'introduction de la section Projets avec Avatar 3D */}
       <ProjectsIntro />
 
-      {/* Filtres de catégorie */}
-      <div className="flex flex-wrap items-center gap-2 mb-10 pb-1">
-        {filterOptions.map(item => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setFilter(item.id)}
-            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 ${
-              filter === item.id
-                ? 'bg-denim-500 text-white shadow-sm'
-                : 'bg-surface-light dark:bg-surface-dark text-content-secLight dark:text-content-secDark border border-line-light dark:border-line-dark hover:bg-surface-softLight dark:hover:bg-surface-softDark'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
+      {/* Filtres de catégorie bilingues avec compteur dynamique */}
+      <div
+        role="group"
+        aria-label={t.projects.filterGroupAria}
+        className="flex flex-wrap items-center gap-2 mb-8 pb-1"
+      >
+        {filterOptions.map(item => {
+          const count = projects.filter(p => matchesCategory(p.category, item.id)).length;
+          const isActive = activeFilter === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveFilter(item.id)}
+              aria-pressed={isActive}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 ${
+                isActive
+                  ? 'bg-denim-500 text-white shadow-sm ring-2 ring-denim-500/20'
+                  : 'bg-surface-light dark:bg-surface-dark text-content-secLight dark:text-content-secDark border border-line-light dark:border-line-dark hover:border-denim-400 hover:text-denim-600 dark:hover:text-denim-300 hover:bg-surface-softLight dark:hover:bg-surface-softDark'
+              }`}
+            >
+              <span>{item.label[lang]}</span>
+              <span
+                className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+                  isActive
+                    ? 'bg-white/20 text-white'
+                    : 'bg-surface-softLight dark:bg-surface-softDark text-content-secLight dark:text-content-secDark'
+                }`}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Grille des 6 projets */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+      {/* Grille responsive des projets (3 colonnes desktop, 2 tablette, 1 mobile) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch transition-opacity duration-300">
         {filteredProjects.map(project => (
           <ProjectCard
             key={project.id}
@@ -87,7 +116,7 @@ export const Projects: React.FC = () => {
           imageSrc={getAssetUrl(selectedProjectForLightbox.image)}
           imageAlt={t.projects.zoomAria.replace('{title}', selectedProjectForLightbox.title)}
           title={selectedProjectForLightbox.title}
-          githubUrl={selectedProjectForLightbox.githubUrl}
+          githubUrl={selectedProjectForLightbox.links[0]?.url || selectedProjectForLightbox.githubUrl || ''}
         />
       )}
     </section>

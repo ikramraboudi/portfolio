@@ -98,7 +98,7 @@ export const StatsBar: React.FC = () => {
           />
           <StatCard
             icon={<Cpu className="w-6 h-6" />}
-            value={20}
+            value={parseInt(profile.stats.technologiesCount, 10) || 25}
             suffix="+"
             label={t.stats.techCountLabel}
             subtitle={t.stats.techCountSub}

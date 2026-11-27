@@ -28,38 +28,123 @@ export const projects: Project[] = [
       { name: 'Firebase', logoSlug: 'firebase' },
     ],
     githubUrl: 'https://github.com/ikramraboudi/klitchi_api',
-    additionalRepos: [
+    links: [
       {
-        label: 'API (Go)',
+        label: { fr: 'API (Go)', en: 'API (Go)' },
         url: 'https://github.com/ikramraboudi/klitchi_api',
+        kind: 'github',
         role: {
           fr: 'Backend REST & WebSockets',
           en: 'REST Backend & WebSockets',
         },
       },
       {
-        label: 'Client',
+        label: { fr: 'Client', en: 'Client' },
         url: 'https://github.com/ikramraboudi/klitchi_client',
+        kind: 'github',
         role: {
           fr: 'Application mobile client',
           en: 'Customer mobile app',
         },
       },
       {
-        label: 'Livreur',
+        label: { fr: 'Livreur', en: 'Courier' },
         url: 'https://github.com/ikramraboudi/klitchi_delivery',
+        kind: 'github',
         role: {
           fr: 'Application mobile coursier',
           en: 'Courier mobile app',
         },
       },
       {
-        label: 'Restaurant',
+        label: { fr: 'Restaurant', en: 'Restaurant' },
         url: 'https://github.com/ikramraboudi/klitchi_restaurant',
+        kind: 'github',
         role: {
           fr: 'Application restaurateur',
           en: 'Restaurant manager app',
         },
+      },
+    ],
+  },
+  {
+    id: 'nutriscan',
+    title: 'NutriScan',
+    subtitle: {
+      fr: 'Nutrition intelligente & Offline-First',
+      en: 'Smart Nutrition & Offline-First',
+    },
+    category: 'Mobile',
+    contextTag: {
+      fr: 'Application Android Native · 2026',
+      en: 'Native Android Application · 2026',
+    },
+    image: 'assets/projects/nutriscan.png',
+    description: {
+      fr: 'Application Android intelligente pour scanner les codes-barres, analyser les plats par IA, suivre les repas et consulter les valeurs nutritionnelles, en mode offline-first.',
+      en: 'Smart Android app to scan barcodes, analyze meals with AI, track daily meals and view nutritional values, with an offline-first approach.',
+    },
+    technologies: [
+      { name: 'Kotlin', logoSlug: 'kotlin' },
+      { name: 'Jetpack Compose', logoSlug: 'jetpackcompose' },
+      { name: 'Clean Architecture', logoSlug: 'cleanarchitecture' },
+      { name: 'MVVM', logoSlug: 'mvvm' },
+      { name: 'Hilt', logoSlug: 'hilt' },
+      { name: 'Room', logoSlug: 'room' },
+      { name: 'Retrofit', logoSlug: 'retrofit' },
+      { name: 'CameraX', logoSlug: 'camerax' },
+      { name: 'ML Kit', logoSlug: 'mlkit' },
+    ],
+    githubUrl: 'https://github.com/ikramraboudi/NutriScan',
+    links: [
+      {
+        label: { fr: 'GitHub', en: 'GitHub' },
+        url: 'https://github.com/ikramraboudi/NutriScan',
+        kind: 'github',
+      },
+    ],
+  },
+  {
+    id: 'smartcity-insight-ai',
+    title: 'SmartCity Insight AI',
+    subtitle: {
+      fr: 'Centre de commandement & Urgences routières',
+      en: 'Command Center & Traffic Emergencies',
+    },
+    category: {
+      fr: 'Web · IA',
+      en: 'Web · AI',
+    },
+    contextTag: {
+      fr: 'Plateforme Urbaine & IA · Cap Bon',
+      en: 'Urban Platform & AI · Cap Bon',
+    },
+    image: 'assets/projects/smartcity_insight_ai.png',
+    description: {
+      fr: 'Plateforme Smart City unifiée pour le Nord-Est tunisien (Cap Bon) : signalements citoyens anonymisés (conformité INPDP), détection d\'anomalies par IA (Isolation Forest), prédiction des zones à risque et coordination en temps réel de la Protection Civile. Accompagnée d\'un simulateur de trafic urbain temps réel (FastAPI / Uvicorn) qui génère les flux routiers, les vitesses et les niveaux de congestion consommés par la plateforme.',
+      en: 'Unified Smart City platform for northeastern Tunisia (Cap Bon): anonymized citizen reports (INPDP-compliant), AI anomaly detection (Isolation Forest), risk-zone prediction and real-time coordination for Civil Protection. Includes a real-time urban traffic simulator (FastAPI / Uvicorn) that generates the traffic flows, speeds and congestion levels consumed by the platform.',
+    },
+    technologies: [
+      { name: 'Django', logoSlug: 'django' },
+      { name: 'PostGIS', logoSlug: 'postgis' },
+      { name: 'Redis', logoSlug: 'redis' },
+      { name: 'React', logoSlug: 'react' },
+      { name: 'Leaflet', logoSlug: 'leaflet' },
+      { name: 'Isolation Forest', logoSlug: 'isolationforest' },
+      { name: 'WebSockets', logoSlug: 'websocket' },
+      { name: 'FastAPI', logoSlug: 'fastapi' },
+    ],
+    githubUrl: 'https://github.com/ikramraboudi/smartcity-insight-ai',
+    links: [
+      {
+        label: { fr: 'Plateforme', en: 'Platform' },
+        url: 'https://github.com/ikramraboudi/smartcity-insight-ai',
+        kind: 'github',
+      },
+      {
+        label: { fr: 'Simulateur de trafic', en: 'Traffic simulator' },
+        url: 'https://github.com/Obaydz/SmartcityInsightAI-Simulator',
+        kind: 'github',
       },
     ],
   },
@@ -83,12 +168,17 @@ export const projects: Project[] = [
     technologies: [
       { name: 'Symfony', logoSlug: 'symfony' },
       { name: 'PHP', logoSlug: 'php' },
-      { name: 'Twig', logoSlug: 'twig' },
-      { name: 'Flask', logoSlug: 'flask' },
       { name: 'MongoDB', logoSlug: 'mongodb' },
-      { name: 'Mercure', logoSlug: 'mercure' },
+      { name: 'Python', logoSlug: 'python' },
     ],
     githubUrl: 'https://github.com/ikramraboudi/covo',
+    links: [
+      {
+        label: { fr: 'GitHub', en: 'GitHub' },
+        url: 'https://github.com/ikramraboudi/covo',
+        kind: 'github',
+      },
+    ],
   },
   {
     id: 'stagelink',
@@ -108,13 +198,20 @@ export const projects: Project[] = [
       en: 'Complete web platform featuring multi-role authentication (admin, student, enterprise), internship agreement management, secure file uploads, account validation, evaluations, statistical reports and email password resets.',
     },
     technologies: [
-      { name: 'Symfony 7', logoSlug: 'symfony' },
+      { name: 'Symfony', logoSlug: 'symfony' },
       { name: 'PHP', logoSlug: 'php' },
-      { name: 'Twig', logoSlug: 'twig' },
       { name: 'SQLite', logoSlug: 'sqlite' },
-      { name: 'Bootstrap', logoSlug: 'bootstrap' },
+      { name: 'CSS3', logoSlug: 'css3' },
+      { name: 'HTML5', logoSlug: 'html5' },
     ],
     githubUrl: 'https://github.com/ikramraboudi/stagelink',
+    links: [
+      {
+        label: { fr: 'GitHub', en: 'GitHub' },
+        url: 'https://github.com/ikramraboudi/stagelink',
+        kind: 'github',
+      },
+    ],
   },
   {
     id: 'association-coranique',
@@ -140,6 +237,50 @@ export const projects: Project[] = [
       { name: 'Flutter', logoSlug: 'flutter' },
     ],
     githubUrl: 'https://github.com/ikramraboudi/associationcoranique',
+    links: [
+      {
+        label: { fr: 'GitHub', en: 'GitHub' },
+        url: 'https://github.com/ikramraboudi/associationcoranique',
+        kind: 'github',
+      },
+    ],
+  },
+  {
+    id: 'hotelinsight-bi',
+    title: 'HotelInsight Tunisie BI',
+    subtitle: {
+      fr: 'Tableau de bord exécutif & Décisionnel hôtelier',
+      en: 'Executive Dashboard & Hotel Decision-Support',
+    },
+    category: 'Data & BI',
+    contextTag: {
+      fr: 'Business Intelligence & Décisionnel',
+      en: 'Business Intelligence & Analytics',
+    },
+    image: 'assets/projects/hotel_bi.png',
+    description: {
+      fr: 'Solution décisionnelle Power BI (schéma en constellation, DAX) analysant la performance hôtelière, les canaux de distribution et l\'expérience client de 13 hôtels en Tunisie : ADR, RevPAR, taux d\'occupation, taux d\'annulation et note moyenne.',
+      en: 'Power BI decision-support solution (constellation schema, DAX) analyzing hotel performance, distribution channels and guest experience across 13 hotels in Tunisia: ADR, RevPAR, occupancy rate, cancellation rate and average rating.',
+    },
+    technologies: [
+      { name: 'Power BI', logoSlug: 'powerbi' },
+      { name: 'DAX', logoSlug: 'dax' },
+      { name: 'Business Intelligence', logoSlug: 'bi' },
+      { name: 'Clean Architecture', logoSlug: 'cleanarchitecture' },
+    ],
+    githubUrl: 'https://github.com/ikramraboudi/HotelInsight-Tunisie-BI',
+    links: [
+      {
+        label: { fr: 'GitHub', en: 'GitHub' },
+        url: 'https://github.com/ikramraboudi/HotelInsight-Tunisie-BI',
+        kind: 'github',
+      },
+      {
+        label: { fr: 'Présentation (PDF)', en: 'Presentation (PDF)' },
+        url: 'assets/docs/Presentation_HotelInsight_Tunisie_BI.pdf',
+        kind: 'pdf',
+      },
+    ],
   },
   {
     id: 'systeme-rh',
@@ -163,6 +304,13 @@ export const projects: Project[] = [
       { name: 'JavaFX', logoSlug: 'javafx' },
     ],
     githubUrl: 'https://github.com/ikramraboudi/systeme-rh-javafx',
+    links: [
+      {
+        label: { fr: 'GitHub', en: 'GitHub' },
+        url: 'https://github.com/ikramraboudi/systeme-rh-javafx',
+        kind: 'github',
+      },
+    ],
   },
   {
     id: 'quizmaster',
@@ -187,5 +335,12 @@ export const projects: Project[] = [
       { name: 'HTML5', logoSlug: 'html5' },
     ],
     githubUrl: 'https://github.com/ikramraboudi/Quiz_master',
+    links: [
+      {
+        label: { fr: 'GitHub', en: 'GitHub' },
+        url: 'https://github.com/ikramraboudi/Quiz_master',
+        kind: 'github',
+      },
+    ],
   },
 ];

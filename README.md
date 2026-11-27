@@ -72,8 +72,8 @@ npm run preview
 | Fichier | Contenu modifiable |
 |---|---|
 | `src/data/profile.ts` | Nom, rôle, sous-titre, bio, téléphone, email, localisation, disponibilité PFE, liens GitHub/LinkedIn, valeurs. |
-| `src/data/projects.ts` | Les 6 projets : titres, descriptions, catégories, liens GitHub, liste des technologies avec leurs slugs de logos. |
-| `src/data/skills.ts` | Compétences classées en 5 catégories (Langages, Frameworks, Bases de données, Outils & Méthodologies, Réseaux & Design). |
+| `src/data/projects.ts` | Les 9 projets : titres, descriptions, catégories, liens GitHub / PDF, liste des technologies avec leurs slugs de logos. |
+| `src/data/skills.ts` | Compétences classées en 6 catégories (Langages, Frameworks, Bases de données, Data, BI & IA, Outils & Méthodologies, Réseaux & Design). |
 | `src/data/experience.ts` | Timeline : stages After Code et Code Temple, formation ISET Kélibia, certifications Cisco & UX/UI, vie associative (Club T'SCAI). |
 
 ### Remplacer ou mettre à jour les fichiers PDF et photos :

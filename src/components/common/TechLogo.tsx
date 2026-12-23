@@ -8,6 +8,16 @@ interface TechLogoProps {
   invertDark?: boolean;
 }
 
+const DARK_LOGO_SLUGS = new Set([
+  'symfony',
+  'django',
+  'nextjs',
+  'github',
+  'websocket',
+  'express',
+  'apollographql',
+]);
+
 export const TechLogo: React.FC<TechLogoProps> = ({
   slug,
   name,
@@ -16,6 +26,7 @@ export const TechLogo: React.FC<TechLogoProps> = ({
 }) => {
   const [hasError, setHasError] = useState(false);
   const logoUrl = getAssetUrl(`logos/${slug}.svg`);
+  const shouldInvertDark = invertDark || DARK_LOGO_SLUGS.has(slug);
 
   if (hasError) {
     // Fallback minimaliste élégant
@@ -38,7 +49,7 @@ export const TechLogo: React.FC<TechLogoProps> = ({
       height={24}
       onError={() => setHasError(true)}
       className={`object-contain transition-transform group-hover:scale-110 ${className} ${
-        invertDark ? 'dark:brightness-0 dark:invert' : ''
+        shouldInvertDark ? 'dark:brightness-0 dark:invert' : ''
       }`}
     />
   );

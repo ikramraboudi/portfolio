@@ -140,7 +140,7 @@ export const ProjectsIntro: React.FC = () => {
               </span>
             </div>
 
-            {/* Carte Flottante 3 : 9 projets / Web · Mobile · Desktop · BI */}
+            {/* Carte Flottante 3 : compteur dynamique projets / Web · Mobile · Desktop · BI */}
             <div className="absolute -bottom-3 -left-1 sm:-left-3 z-20 flex flex-col px-3.5 py-1.5 rounded-2xl bg-surface-light/95 dark:bg-surface-dark/95 border border-line-light dark:border-line-dark backdrop-blur-md shadow-soft animate-soft-float-slow">
               <span className="text-xs font-bold text-content-mainLight dark:text-content-mainDark">
                 {profile.stats.projectsCount} {lang === 'fr' ? 'projets' : 'projects'}

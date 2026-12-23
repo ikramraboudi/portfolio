@@ -149,6 +149,46 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'sangurgence',
+    title: 'SangUrgence',
+    subtitle: {
+      fr: 'Stocks de sang & Alertes d’urgence temps réel',
+      en: 'Blood Stocks & Real-Time Emergency Alerts',
+    },
+    category: {
+      fr: 'Web · IA',
+      en: 'Web · AI',
+    },
+    contextTag: {
+      fr: 'Plateforme GraphQL & Temps réel · Santé',
+      en: 'Real-Time GraphQL Platform · Healthcare',
+    },
+    image: 'assets/projects/SangUrgence.png',
+    description: {
+      fr: 'Application web temps réel dédiée à la gestion des réserves sanguines et aux alertes d’urgence dans les 24 gouvernorats tunisiens via une API GraphQL unifiée. Elle relie hôpitaux (seuils critiques, transferts Haversine, assistant IA RAG) et donneurs (alertes WebSocket et suivi des 56 jours).',
+      en: 'Real-time web platform coordinating hospital blood reserves and emergency alerts across Tunisia’s 24 governorates through a unified GraphQL API. It connects hospitals (critical thresholds, Haversine transfers, RAG AI assistant) with donors (WebSocket alerts and 56-day eligibility tracking).',
+    },
+    technologies: [
+      { name: 'GraphQL', logoSlug: 'graphql' },
+      { name: 'Apollo GraphQL', logoSlug: 'apollographql' },
+      { name: 'Node.js', logoSlug: 'nodejs' },
+      { name: 'Express', logoSlug: 'express' },
+      { name: 'React', logoSlug: 'react' },
+      { name: 'WebSockets', logoSlug: 'websocket' },
+      { name: 'SQLite', logoSlug: 'sqlite' },
+      { name: 'Tailwind CSS', logoSlug: 'tailwindcss' },
+      { name: 'Vite', logoSlug: 'vite' },
+    ],
+    githubUrl: 'https://github.com/ikramraboudi/SangUrgence',
+    links: [
+      {
+        label: { fr: 'GitHub', en: 'GitHub' },
+        url: 'https://github.com/ikramraboudi/SangUrgence',
+        kind: 'github',
+      },
+    ],
+  },
+  {
     id: 'covo',
     title: 'Covo (CovoISET)',
     subtitle: {

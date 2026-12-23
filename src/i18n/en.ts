@@ -1,4 +1,5 @@
 import type { TranslationKeys } from './fr';
+import { projects } from '../data/projects';
 
 export const en: TranslationKeys = {
   nav: {
@@ -79,10 +80,10 @@ export const en: TranslationKeys = {
   projects: {
     sectionTitle: 'Projects',
     sectionSubtitle:
-      'A curated selection of 9 hands-on projects demonstrating my mobile, web, desktop and business intelligence expertise.',
+      `A curated selection of ${projects.length} hands-on projects demonstrating my mobile, web, desktop and business intelligence expertise.`,
     introBadge: 'Web, Mobile & Data Development Portfolio',
     introTitle: 'My Projects',
-    introCount: '(9 projects shown)',
+    introCount: `(${projects.length} projects shown)`,
     introDescBefore: 'From interface to API: explore my end-to-end projects in mobile (',
     introDescMid1: '), web (',
     introDescMid2: ', ',
@@ -100,7 +101,7 @@ export const en: TranslationKeys = {
     floatingKlitchiSub: '3 Flutter apps',
     floatingGo: 'Go API + PostgreSQL',
     floatingGoSub: 'Real-time WebSockets',
-    floatingProjects: '9 projects',
+    floatingProjects: `${projects.length} projects`,
     floatingProjectsSub: 'Web · Mobile · Desktop · BI',
     filterGroupAria: 'Filter projects by category',
     filterAll: 'All',
@@ -204,6 +205,6 @@ export const en: TranslationKeys = {
       'Third-year student in Information Systems Development at ISET Kélibia. Seeking a PFE internship from February to May 2027.',
     jsonLdJobTitle: 'Web & Mobile Developer',
     jsonLdDescription:
-      'Third-year student in a Bachelor’s degree in Information Technology (Information Systems Development) at ISET Kélibia, driven by a strong interest in new technologies and software development. I work with Flutter, Symfony, PHP, Java and Python, and I have built complete web and mobile applications. I am looking for a PFE internship from February to May 2027 to contribute to innovative projects within an agile team.',
+      `Third-year student in a Bachelor’s degree in Information Technology (Information Systems Development) at ISET Kélibia, driven by a strong interest in new technologies and software development. I work with Flutter, Android (Kotlin), Symfony, Go, React, Node.js, Python and Power BI, and I have built ${projects.length} web, mobile and BI projects. I am looking for a PFE internship from February to May 2027 to contribute to innovative projects within an agile team.`,
   },
 };

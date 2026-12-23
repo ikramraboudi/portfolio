@@ -13,6 +13,7 @@ interface ProjectCardProps {
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenLightbox }) => {
   const { lang, t } = useLanguage();
   const primaryLink = project.links[0]?.url || project.githubUrl || '#';
+  const resolvedPrimaryUrl = primaryLink.startsWith('http') ? primaryLink : getAssetUrl(primaryLink);
   const categoryLabel = typeof project.category === 'string' ? project.category : project.category[lang];
 
   const handleCardClick = (e: React.MouseEvent) => {
@@ -21,8 +22,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenLightbo
     if (target.closest('a') || target.closest('button')) {
       return;
     }
-    const resolvedUrl = primaryLink.startsWith('http') ? primaryLink : getAssetUrl(primaryLink);
-    window.open(resolvedUrl, '_blank', 'noopener,noreferrer');
+    window.open(resolvedPrimaryUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -71,7 +71,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenLightbo
 
           {/* Titre & Sous-titre */}
           <h3 className="font-serif text-xl font-bold text-content-mainLight dark:text-content-mainDark mt-1 group-hover:text-denim-600 dark:group-hover:text-denim-400 transition-colors flex items-center justify-between">
-            <span>{project.title}</span>
+            <a
+              href={resolvedPrimaryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-visible:outline-none"
+            >
+              {project.title}
+            </a>
             <ExternalLink className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-denim-500 shrink-0 ml-2" />
           </h3>
           {project.subtitle && (

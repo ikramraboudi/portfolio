@@ -1,3 +1,5 @@
+import { projects } from '../data/projects';
+
 export const fr = {
   nav: {
     logoSubtitle: 'Licence DSI · PFE 2027',
@@ -77,10 +79,10 @@ export const fr = {
   projects: {
     sectionTitle: 'Projets',
     sectionSubtitle:
-      'Sélection de 9 réalisations concrètes démontrant mon savoir-faire mobile, web, desktop et décisionnel.',
+      `Sélection de ${projects.length} réalisations concrètes démontrant mon savoir-faire mobile, web, desktop et décisionnel.`,
     introBadge: 'Portfolio Développement Web, Mobile & Data',
     introTitle: 'Mes Projets',
-    introCount: '(9 projets affichés)',
+    introCount: `(${projects.length} projets affichés)`,
     introDescBefore: "De l'interface à l'API : découvrez mes réalisations complètes en développement mobile (",
     introDescMid1: '), web (',
     introDescMid2: ', ',
@@ -98,7 +100,7 @@ export const fr = {
     floatingKlitchiSub: '3 apps Flutter',
     floatingGo: 'API Go + PostgreSQL',
     floatingGoSub: 'Temps réel WebSockets',
-    floatingProjects: '9 projets',
+    floatingProjects: `${projects.length} projets`,
     floatingProjectsSub: 'Web · Mobile · Desktop · BI',
     filterGroupAria: 'Filtrer les projets par catégorie',
     filterAll: 'Tous',
@@ -202,7 +204,7 @@ export const fr = {
       "Étudiante en 3e année de Licence en Technologies de l'Informatique (Développement des Systèmes d'Information) à l'ISET Kélibia. Recherche un stage PFE de février à mai 2027.",
     jsonLdJobTitle: 'Développeuse Web & Mobile',
     jsonLdDescription:
-      "Étudiante en 3e année de Licence en Technologies de l'Informatique (Développement des Systèmes d'Information) à l'ISET Kélibia, animée par un vif intérêt pour les nouvelles technologies et le développement logiciel. Je maîtrise Flutter, Symfony, PHP, Java et Python, et j'ai conçu des applications web et mobiles complètes. Je recherche un stage PFE de février à mai 2027 pour contribuer à des projets innovants au sein d'une équipe agile.",
+      `Étudiante en 3e année de Licence en Technologies de l'Informatique (Développement des Systèmes d'Information) à l'ISET Kélibia, animée par un vif intérêt pour les nouvelles technologies et le développement logiciel. Je maîtrise Flutter, Android (Kotlin), Symfony, Go, React, Node.js, Python et Power BI, et j'ai conçu ${projects.length} projets web, mobiles et décisionnels. Je recherche un stage PFE de février à mai 2027 pour contribuer à des projets innovants au sein d'une équipe agile.`,
   },
 };
 

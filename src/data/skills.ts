@@ -55,6 +55,9 @@ export const skillCategories: SkillCategory[] = [
       { name: 'CameraX', slug: 'camerax' },
       { name: 'ML Kit', slug: 'mlkit' },
       { name: 'Leaflet', slug: 'leaflet' },
+      { name: 'Riverpod', slug: 'riverpod' },
+      { name: 'GoRouter', slug: 'gorouter' },
+      { name: 'OpenStreetMap', slug: 'openstreetmap' },
     ],
   },
   {

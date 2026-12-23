@@ -53,8 +53,8 @@ export const askOptions: AskOption[] = [
       en: 'What projects have you built?',
     },
     answer: {
-      fr: '10 projets : Klitchi, NutriScan, SmartCity Insight AI, SangUrgence, Covo, StageLink, plateforme coranique, HotelInsight Tunisie BI, Système RH et QuizMaster.',
-      en: '10 projects: Klitchi, NutriScan, SmartCity Insight AI, SangUrgence, Covo, StageLink, Quranic platform, HotelInsight Tunisie BI, Smart HR System and QuizMaster.',
+      fr: '11 projets : Klitchi, NutriScan, Dokan, SmartCity Insight AI, SangUrgence, Covo, StageLink, plateforme coranique, HotelInsight Tunisie BI, Système RH et QuizMaster.',
+      en: '11 projects: Klitchi, NutriScan, Dokan, SmartCity Insight AI, SangUrgence, Covo, StageLink, Quranic platform, HotelInsight Tunisie BI, Smart HR System and QuizMaster.',
     },
     actionButton: {
       label: {

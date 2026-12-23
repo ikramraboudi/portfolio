@@ -110,12 +110,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenLightbo
         <div className="mt-6 pt-4 border-t border-line-light/60 dark:border-line-dark/60">
           {project.links.length > 1 ? (
             <div className="flex flex-col gap-2">
-              {project.id === 'klitchi' && (
+              {project.links.length >= 3 && (
                 <span className="text-[11px] font-mono text-content-secLight dark:text-content-secDark">
                   {t.projects.reposInterconnected}
                 </span>
               )}
-              <div className={`grid gap-1.5 ${project.links.length >= 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1 sm:grid-cols-2'}`}>
+              <div
+                className={`grid gap-1.5 ${
+                  project.links.length >= 4
+                    ? 'grid-cols-2 sm:grid-cols-4'
+                    : project.links.length === 3
+                    ? 'grid-cols-3'
+                    : 'grid-cols-1 sm:grid-cols-2'
+                }`}
+              >
                 {project.links.map(link => {
                   const resolvedUrl = link.url.startsWith('http') ? link.url : getAssetUrl(link.url);
                   const isPdf = link.kind === 'pdf';

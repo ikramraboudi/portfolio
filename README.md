@@ -24,7 +24,7 @@ Développé avec **Vite**, **React**, **TypeScript**, **Tailwind CSS (v3)** et *
 - **Framework** : React 18 + Vite 6 + TypeScript (typage strict).
 - **Styles** : Tailwind CSS v3 avec configuration de thème personnalisé (ivoire, denim doux, rose poudré).
 - **Animations & Icônes** : Framer Motion, Lucide React, transitions CSS fluides respectant `prefers-reduced-motion`.
-- **Logos officiels** : 62 logos SVG stockés en local (`public/logos/`) pour une autonomie totale hors CDN.
+- **Logos officiels** : 65 logos SVG stockés en local (`public/logos/`) pour une autonomie totale hors CDN.
 - **Accessibilité & SEO** : Balises Open Graph dynamiques, sitemap.xml, robots.txt, contrastes AA et navigation clavier.
 
 ---
@@ -72,7 +72,7 @@ npm run preview
 | Fichier | Contenu modifiable |
 |---|---|
 | `src/data/profile.ts` | Nom, rôle, sous-titre, bio, téléphone, email, localisation, disponibilité PFE, liens GitHub/LinkedIn, valeurs. |
-| `src/data/projects.ts` | Les 10 projets : titres, descriptions, catégories, liens GitHub / PDF, liste des technologies avec leurs slugs de logos. |
+| `src/data/projects.ts` | Les 11 projets : titres, descriptions, catégories, liens GitHub / PDF, liste des technologies avec leurs slugs de logos. |
 | `src/data/skills.ts` | Compétences classées en 6 catégories (Langages, Frameworks, Bases de données, Data, BI & IA, Outils & Méthodologies, Réseaux & Design). |
 | `src/data/experience.ts` | Timeline : stages After Code et Code Temple, formation ISET Kélibia, certifications Cisco & UX/UI, vie associative (Club T'SCAI). |
 

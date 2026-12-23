@@ -44,10 +44,10 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const t = translations[lang];
 
-  // Helper pour obtenir le chemin correct du CV
+  // Helper pour obtenir le chemin correct du CV (avec cache-buster pour refléter les mises à jour immédiates)
   const getCvUrl = (): string => {
     const path = lang === 'en' && profile.hasEnglishCV ? profile.cvPath.en : profile.cvPath.fr;
-    return getAssetUrl(path);
+    return `${getAssetUrl(path)}?v=20261223`;
   };
 
   // Synchronisation dynamique du DOM (<html lang>, title, meta, og, json-ld)

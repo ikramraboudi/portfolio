@@ -105,6 +105,62 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'dokan',
+    title: 'Dokan',
+    subtitle: {
+      fr: 'Plateforme mobile e-commerce & livraison',
+      en: 'E-commerce & delivery mobile platform',
+    },
+    category: 'Mobile',
+    contextTag: {
+      fr: 'Projet Mobile Collaboratif · 3 Apps',
+      en: 'Collaborative Mobile Project · 3 Apps',
+    },
+    image: 'assets/projects/Dokan.png',
+    description: {
+      fr: 'Écosystème mobile e-commerce composé de 3 applications interconnectées (Client, Admin et Livreur) synchronisées via Firebase. J’ai développé la partie Client en Flutter (Riverpod, GoRouter) : catalogue, panier, commande à la livraison et suivi GPS du livreur.',
+      en: 'Mobile e-commerce ecosystem built around 3 interconnected apps (Client, Admin and Delivery) synchronized via Firebase. I developed the Client app in Flutter (Riverpod, GoRouter): product catalog, cart, cash-on-delivery checkout and live GPS courier tracking.',
+    },
+    technologies: [
+      { name: 'Flutter', logoSlug: 'flutter' },
+      { name: 'Dart', logoSlug: 'dart' },
+      { name: 'Firebase', logoSlug: 'firebase' },
+      { name: 'Riverpod', logoSlug: 'riverpod' },
+      { name: 'GoRouter', logoSlug: 'gorouter' },
+      { name: 'OpenStreetMap', logoSlug: 'openstreetmap' },
+    ],
+    githubUrl: 'https://github.com/ikramraboudi/Dokan_client',
+    links: [
+      {
+        label: { fr: 'Client', en: 'Client' },
+        url: 'https://github.com/ikramraboudi/Dokan_client',
+        kind: 'github',
+        role: {
+          fr: 'Application mobile client (ma contribution)',
+          en: 'Customer mobile app (my contribution)',
+        },
+      },
+      {
+        label: { fr: 'Admin', en: 'Admin' },
+        url: 'https://github.com/Obaydz/Doken_Admin',
+        kind: 'github',
+        role: {
+          fr: 'Application d’administration',
+          en: 'Admin application',
+        },
+      },
+      {
+        label: { fr: 'Livreur', en: 'Delivery' },
+        url: 'https://github.com/elabenkhedher/Dokan_Delivery',
+        kind: 'github',
+        role: {
+          fr: 'Application mobile livreur',
+          en: 'Delivery courier mobile app',
+        },
+      },
+    ],
+  },
+  {
     id: 'smartcity-insight-ai',
     title: 'SmartCity Insight AI',
     subtitle: {

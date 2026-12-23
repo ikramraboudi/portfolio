@@ -128,7 +128,7 @@ export const profile: ProfileData = {
   ],
   stats: {
     projectsCount: projects.length,
-    mobileAppsCount: 5,
+    mobileAppsCount: 6,
     technologiesCount: '25+',
     internshipsCount: 2,
   },
